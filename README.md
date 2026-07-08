@@ -103,3 +103,4 @@ connectly/
 - `npm start` starts the production server
 - `npm run dev` starts Nodemon for development
 - `npm run seed` creates demo users, posts, comments, likes, follows, and notifications
+# connectly
