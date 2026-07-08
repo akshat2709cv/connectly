@@ -1,0 +1,19 @@
+<%- include('partials/head') %>
+<main class="app-shell">
+  <%- include('partials/sidebar') %>
+  <section class="feed-column">
+    <%- include('partials/alerts') %>
+    <div class="page-title"><h1>Home</h1><p>Your posts and people you follow.</p></div>
+    <%- include('partials/composer') %>
+    <div id="feed-list" class="feed-list">
+      <% if (posts.length) { %>
+        <% posts.forEach(post => { %><%- include('partials/post-card', { post }) %><% }) %>
+      <% } else { %>
+        <section class="empty-state card"><i class="fa-regular fa-message"></i><h2>Your feed is quiet</h2><p>Follow users from Explore or publish your first Connectly post.</p></section>
+      <% } %>
+    </div>
+    <% if (nextPage) { %><button class="btn btn-outline load-more" data-next-page="<%= nextPage %>">Load more</button><% } %>
+  </section>
+  <%- include('partials/rightbar') %>
+</main>
+<%- include('partials/footer') %>

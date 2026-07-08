@@ -1,0 +1,21 @@
+<%- include('../partials/head') %>
+<main class="app-shell">
+  <%- include('../partials/sidebar') %>
+  <section class="feed-column narrow">
+    <%- include('../partials/alerts') %>
+    <section class="card form-card">
+      <h1>Edit profile</h1>
+      <form action="/profile?_method=PUT" method="POST" enctype="multipart/form-data">
+        <label>Full name<input name="fullName" maxlength="80" required value="<%= profile.fullName %>"></label>
+        <label>Bio<textarea name="bio" maxlength="160"><%= profile.bio %></textarea></label>
+        <label>Location<input name="location" maxlength="80" value="<%= profile.location %>"></label>
+        <label>Website<input name="website" maxlength="120" value="<%= profile.website %>"></label>
+        <label>Profile image<input type="file" name="profileImage" accept="image/*"></label>
+        <label>Cover image<input type="file" name="coverImage" accept="image/*"></label>
+        <button class="btn btn-primary" type="submit">Save changes</button>
+      </form>
+    </section>
+  </section>
+  <%- include('../partials/rightbar', { suggestedUsers: [] }) %>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,22 @@
+<aside class="sidebar right-sidebar">
+  <form class="search-box" action="/search" method="GET">
+    <label class="sr-only" for="global-search">Search users</label>
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input id="global-search" type="search" name="q" placeholder="Search people">
+  </form>
+  <% if (typeof suggestedUsers !== 'undefined' && suggestedUsers.length) { %>
+    <section class="panel">
+      <h2>Suggested</h2>
+      <% suggestedUsers.forEach(user => { %>
+        <%- include('user-card', { user, compact: true }) %>
+      <% }) %>
+    </section>
+  <% } %>
+  <section class="panel trends">
+    <h2>Trending</h2>
+    <a href="/explore">#CodeAlpha</a>
+    <a href="/explore">#WebDevelopment</a>
+    <a href="/explore">#MongoDB</a>
+  </section>
+  <footer class="mini-footer">About · Help · Privacy · Terms<br>Connectly © 2026</footer>
+</aside>

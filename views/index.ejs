@@ -1,0 +1,31 @@
+<%- include('partials/head') %>
+<main class="landing">
+  <nav class="landing-nav">
+    <a class="brand" href="/"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>Connectly</span></a>
+    <div>
+      <a class="btn btn-ghost" href="/login">Log in</a>
+      <a class="btn btn-primary" href="/register">Register</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Connectly</h1>
+      <p>Build your circle, share posts, follow creators, and keep every conversation moving in a calm blue social space.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-large" href="/register">Create account</a>
+        <a class="btn btn-outline btn-large" href="/login">I already have one</a>
+      </div>
+    </div>
+    <div class="hero-cards" aria-hidden="true">
+      <div class="floating-card one"><i class="fa-solid fa-heart"></i><strong>2.8k</strong><span>fresh likes</span></div>
+      <div class="floating-card two"><i class="fa-solid fa-user-plus"></i><strong>Follow</strong><span>new friends</span></div>
+      <div class="floating-card three"><i class="fa-solid fa-comments"></i><strong>Chatty</strong><span>comment threads</span></div>
+    </div>
+  </section>
+  <section class="feature-grid">
+    <article><i class="fa-solid fa-id-card"></i><h2>Profiles</h2><p>Show your avatar, cover, bio, location, links, and every post you publish.</p></article>
+    <article><i class="fa-solid fa-pen-nib"></i><h2>Posts</h2><p>Create text posts with optional images and manage your own updates.</p></article>
+    <article><i class="fa-solid fa-heart"></i><h2>Engagement</h2><p>Like, comment, follow, and receive clean notification updates.</p></article>
+  </section>
+</main>
+<%- include('partials/footer') %>

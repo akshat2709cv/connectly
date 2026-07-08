@@ -1,0 +1,37 @@
+<%- include('../partials/head') %>
+<main class="app-shell">
+  <%- include('../partials/sidebar') %>
+  <section class="feed-column">
+    <a class="back-link" href="/home"><i class="fa-solid fa-arrow-left"></i>Back</a>
+    <%- include('../partials/post-card', { post: { ...post, commentCount: comments.length } }) %>
+    <section class="comments card" data-post-id="<%= post._id %>">
+      <h2>Comments <span data-comment-count><%= comments.length %></span></h2>
+      <form class="comment-form" data-comment-form="/api/posts/<%= post._id %>/comments">
+        <img class="avatar" src="<%= currentUser.profileImage %>" alt="<%= currentUser.fullName %> profile image">
+        <label class="sr-only" for="comment-content">Add comment</label>
+        <input id="comment-content" name="content" maxlength="240" required placeholder="Write a thoughtful reply...">
+        <button class="btn btn-primary" type="submit">Reply</button>
+      </form>
+      <div class="comment-list">
+        <% if (comments.length) { %>
+          <% comments.forEach(comment => { %>
+            <article class="comment" data-comment-id="<%= comment._id %>">
+              <img class="avatar" src="<%= comment.author.profileImage %>" alt="<%= comment.author.fullName %> profile image">
+              <div>
+                <p><strong><%= comment.author.fullName %></strong> <span>@<%= comment.author.username %> · <%= timeAgo(comment.createdAt) %></span></p>
+                <p><%= comment.content %></p>
+              </div>
+              <% if (String(comment.author._id) === String(currentUser._id) || String(post.author._id) === String(currentUser._id)) { %>
+                <button class="icon-btn danger comment-delete" data-delete-url="/api/comments/<%= comment._id %>" aria-label="Delete comment"><i class="fa-solid fa-trash"></i></button>
+              <% } %>
+            </article>
+          <% }) %>
+        <% } else { %>
+          <div class="empty-state small"><i class="fa-regular fa-comments"></i><p>No comments yet.</p></div>
+        <% } %>
+      </div>
+    </section>
+  </section>
+  <%- include('../partials/rightbar', { suggestedUsers: [] }) %>
+</main>
+<%- include('../partials/footer') %>

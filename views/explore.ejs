@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<main class="app-shell">
+  <%- include('partials/sidebar') %>
+  <section class="feed-column">
+    <%- include('partials/alerts') %>
+    <div class="page-title"><h1>Explore</h1><p>Recent public posts from the Connectly community.</p></div>
+    <div class="feed-list">
+      <% if (posts.length) { %>
+        <% posts.forEach(post => { %><%- include('partials/post-card', { post }) %><% }) %>
+      <% } else { %>
+        <section class="empty-state card"><i class="fa-solid fa-compass"></i><h2>No posts yet</h2><p>Be the first to publish something.</p></section>
+      <% } %>
+    </div>
+  </section>
+  <%- include('partials/rightbar', { suggestedUsers: [] }) %>
+</main>
+<%- include('partials/footer') %>

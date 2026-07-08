@@ -1,0 +1,23 @@
+<aside class="sidebar left-sidebar">
+  <a class="brand" href="/home" aria-label="Connectly home">
+    <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+    <span>Connectly</span>
+  </a>
+  <nav class="side-nav" aria-label="Primary">
+    <a class="<%= currentPath === '/home' ? 'active' : '' %>" href="/home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <a class="<%= currentPath === '/explore' ? 'active' : '' %>" href="/explore"><i class="fa-solid fa-compass"></i><span>Explore</span></a>
+    <a class="<%= currentPath.startsWith('/users') ? 'active' : '' %>" href="/users/<%= currentUser.username %>"><i class="fa-solid fa-user"></i><span>Profile</span></a>
+    <a href="/search"><i class="fa-solid fa-bookmark"></i><span>Saved</span></a>
+    <a class="<%= currentPath === '/notifications' ? 'active' : '' %>" href="/notifications"><i class="fa-solid fa-bell"></i><span>Notifications</span></a>
+  </nav>
+  <form action="/logout" method="POST" class="logout-form">
+    <button class="nav-logout" type="submit"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></button>
+  </form>
+</aside>
+<nav class="bottom-nav" aria-label="Mobile primary">
+  <a href="/home" class="<%= currentPath === '/home' ? 'active' : '' %>"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <a href="/explore" class="<%= currentPath === '/explore' ? 'active' : '' %>"><i class="fa-solid fa-compass"></i><span>Explore</span></a>
+  <a href="/search"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span></a>
+  <a href="/notifications" class="<%= currentPath === '/notifications' ? 'active' : '' %>"><i class="fa-solid fa-bell"></i><span>Alerts</span></a>
+  <a href="/users/<%= currentUser.username %>"><i class="fa-solid fa-user"></i><span>Me</span></a>
+</nav>

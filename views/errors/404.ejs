@@ -1,0 +1,10 @@
+<%- include('../partials/head') %>
+<main class="error-page">
+  <section class="empty-state card">
+    <i class="fa-regular fa-map"></i>
+    <h1>404</h1>
+    <p>This page does not exist on Connectly.</p>
+    <a class="btn btn-primary" href="<%= currentUser ? '/home' : '/' %>">Go home</a>
+  </section>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,28 @@
+<article class="post-card card" data-post-id="<%= post._id %>">
+  <header class="post-head">
+    <a href="/users/<%= post.author.username %>"><img class="avatar" src="<%= post.author.profileImage %>" alt="<%= post.author.fullName %> profile image"></a>
+    <div>
+      <a class="post-author" href="/users/<%= post.author.username %>"><%= post.author.fullName %></a>
+      <p>@<%= post.author.username %> · <%= timeAgo(post.createdAt) %></p>
+    </div>
+    <% if (currentUser && String(post.author._id) === String(currentUser._id)) { %>
+      <div class="post-menu">
+        <a class="icon-btn" href="/posts/<%= post._id %>/edit" aria-label="Edit post"><i class="fa-solid fa-pen"></i></a>
+        <form action="/posts/<%= post._id %>?_method=DELETE" method="POST" data-confirm-delete>
+          <button class="icon-btn danger" type="submit" aria-label="Delete post"><i class="fa-solid fa-trash"></i></button>
+        </form>
+      </div>
+    <% } %>
+  </header>
+  <a class="post-body" href="/posts/<%= post._id %>"><p><%= post.content %></p></a>
+  <% if (post.image) { %>
+    <a href="/posts/<%= post._id %>"><img class="post-image" src="<%= post.image %>" alt="Image attached to post"></a>
+  <% } %>
+  <footer class="post-actions">
+    <button class="action like-btn <%= post.likes && post.likes.some(id => String(id) === String(currentUser._id)) ? 'liked' : '' %>" data-like-url="/api/posts/<%= post._id %>/like">
+      <i class="<%= post.likes && post.likes.some(id => String(id) === String(currentUser._id)) ? 'fa-solid' : 'fa-regular' %> fa-heart"></i>
+      <span data-like-count><%= post.likes ? post.likes.length : 0 %></span>
+    </button>
+    <a class="action" href="/posts/<%= post._id %>"><i class="fa-regular fa-comment"></i><span data-comment-count><%= post.commentCount || 0 %></span></a>
+  </footer>
+</article>

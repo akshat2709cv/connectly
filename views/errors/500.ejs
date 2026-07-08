@@ -1,0 +1,10 @@
+<%- include('../partials/head') %>
+<main class="error-page">
+  <section class="empty-state card">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <h1>Server error</h1>
+    <p><%= message || 'Something went wrong.' %></p>
+    <a class="btn btn-primary" href="<%= currentUser ? '/home' : '/' %>">Go home</a>
+  </section>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Default cover">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#38A9F0"/><stop offset="1" stop-color="#DFF3FF"/></linearGradient></defs>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="1050" cy="80" r="150" fill="#fff" opacity=".28"/>
+  <circle cx="120" cy="340" r="130" fill="#1877C9" opacity=".2"/>
+</svg>

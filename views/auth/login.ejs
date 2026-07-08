@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<main class="auth-page">
+  <section class="auth-card card">
+    <a class="brand" href="/"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>Connectly</span></a>
+    <h1>Welcome back</h1>
+    <p class="muted">Log in to see your personalized feed.</p>
+    <%- include('../partials/alerts') %>
+    <form action="/login" method="POST" data-auth-form>
+      <label>Email<input type="email" name="email" required value="<%= form.email || '' %>"></label>
+      <label>Password<input type="password" name="password" required minlength="6"></label>
+      <button class="btn btn-primary full" type="submit">Log in</button>
+    </form>
+    <p class="auth-switch">New here? <a href="/register">Create an account</a></p>
+  </section>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,33 @@
+<%- include('partials/head') %>
+<main class="app-shell">
+  <%- include('partials/sidebar') %>
+  <section class="feed-column">
+    <div class="page-title row-title">
+      <div><h1>Notifications</h1><p>Likes, comments, and follows from your circle.</p></div>
+      <button class="btn btn-outline" data-mark-all-read>Mark all read</button>
+    </div>
+    <div class="notification-list">
+      <% if (notifications.length) { %>
+        <% notifications.forEach(item => { %>
+          <article class="notification card <%= item.isRead ? '' : 'unread' %>" data-notification-id="<%= item._id %>">
+            <img class="avatar" src="<%= item.sender.profileImage %>" alt="<%= item.sender.fullName %> profile image">
+            <div>
+              <p><strong><%= item.sender.fullName %></strong>
+                <% if (item.type === 'like') { %> liked your post.<% } %>
+                <% if (item.type === 'comment') { %> commented on your post.<% } %>
+                <% if (item.type === 'follow') { %> followed you.<% } %>
+              </p>
+              <span><%= timeAgo(item.createdAt) %></span>
+              <% if (item.post) { %><a href="/posts/<%= item.post._id %>">Open post</a><% } %>
+            </div>
+            <% if (!item.isRead) { %><button class="icon-btn mark-read" data-read-url="/api/notifications/<%= item._id %>/read" aria-label="Mark read"><i class="fa-solid fa-check"></i></button><% } %>
+          </article>
+        <% }) %>
+      <% } else { %>
+        <section class="empty-state card"><i class="fa-regular fa-bell"></i><h2>No notifications yet</h2><p>New interactions will appear here.</p></section>
+      <% } %>
+    </div>
+  </section>
+  <%- include('partials/rightbar', { suggestedUsers: [] }) %>
+</main>
+<%- include('partials/footer') %>

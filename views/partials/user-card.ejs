@@ -1,0 +1,13 @@
+<article class="user-card <%= compact ? 'compact' : 'card' %>">
+  <a href="/users/<%= user.username %>"><img class="avatar" src="<%= user.profileImage %>" alt="<%= user.fullName %> profile image"></a>
+  <div>
+    <a class="user-name" href="/users/<%= user.username %>"><%= user.fullName %></a>
+    <p>@<%= user.username %></p>
+    <% if (!compact && user.bio) { %><p class="bio"><%= user.bio %></p><% } %>
+  </div>
+  <% if (String(user._id) !== String(currentUser._id)) { %>
+    <button class="btn btn-small follow-btn <%= user.followers && user.followers.some(id => String(id) === String(currentUser._id)) ? 'following' : '' %>" data-follow-url="/api/users/<%= user._id %>/follow">
+      <%= user.followers && user.followers.some(id => String(id) === String(currentUser._id)) ? 'Following' : 'Follow' %>
+    </button>
+  <% } %>
+</article>

@@ -1,0 +1,44 @@
+<%- include('../partials/head') %>
+<main class="app-shell">
+  <%- include('../partials/sidebar') %>
+  <section class="feed-column">
+    <%- include('../partials/alerts') %>
+    <section class="profile-card card">
+      <img class="cover" src="<%= user.coverImage %>" alt="<%= user.fullName %> cover image">
+      <div class="profile-main">
+        <img class="profile-avatar" src="<%= user.profileImage %>" alt="<%= user.fullName %> profile image">
+        <div class="profile-actions">
+          <% if (isOwnProfile) { %>
+            <a class="btn btn-outline" href="/profile/edit"><i class="fa-solid fa-pen"></i>Edit Profile</a>
+          <% } else { %>
+            <button class="btn btn-primary follow-btn <%= isFollowing ? 'following' : '' %>" data-follow-url="/api/users/<%= user._id %>/follow"><%= isFollowing ? 'Following' : 'Follow' %></button>
+          <% } %>
+        </div>
+      </div>
+      <div class="profile-info">
+        <h1><%= user.fullName %></h1>
+        <p class="muted">@<%= user.username %></p>
+        <% if (user.bio) { %><p><%= user.bio %></p><% } %>
+        <div class="meta-row">
+          <% if (user.location) { %><span><i class="fa-solid fa-location-dot"></i><%= user.location %></span><% } %>
+          <% if (user.website) { %><a href="<%= user.website %>" target="_blank" rel="noopener"><i class="fa-solid fa-link"></i>Website</a><% } %>
+          <span><i class="fa-regular fa-calendar"></i>Joined <%= joinedDate(user.createdAt) %></span>
+        </div>
+        <div class="stats">
+          <span><strong><%= posts.length %></strong> posts</span>
+          <span><strong data-followers-count><%= user.followers.length %></strong> followers</span>
+          <span><strong><%= user.following.length %></strong> following</span>
+        </div>
+      </div>
+    </section>
+    <div class="feed-list profile-posts">
+      <% if (posts.length) { %>
+        <% posts.forEach(post => { %><%- include('../partials/post-card', { post }) %><% }) %>
+      <% } else { %>
+        <section class="empty-state card"><i class="fa-regular fa-file-lines"></i><h2>No posts yet</h2><p>This profile has not shared anything.</p></section>
+      <% } %>
+    </div>
+  </section>
+  <%- include('../partials/rightbar', { suggestedUsers: [] }) %>
+</main>
+<%- include('../partials/footer') %>

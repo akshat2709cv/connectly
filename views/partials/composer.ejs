@@ -1,0 +1,16 @@
+<section class="composer card">
+  <img src="<%= currentUser.profileImage %>" alt="<%= currentUser.fullName %> profile image" class="avatar">
+  <form action="/posts" method="POST" enctype="multipart/form-data" data-validate-post>
+    <label class="sr-only" for="post-content">Create post</label>
+    <textarea id="post-content" name="content" maxlength="500" required placeholder="Share something bright today..."></textarea>
+    <div class="composer-actions">
+      <label class="file-pill">
+        <i class="fa-regular fa-image"></i>
+        <span>Image</span>
+        <input type="file" name="image" accept="image/*">
+      </label>
+      <span class="char-count" data-char-count>0/500</span>
+      <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i>Post</button>
+    </div>
+  </form>
+</section>

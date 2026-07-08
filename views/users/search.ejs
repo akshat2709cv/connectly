@@ -1,0 +1,21 @@
+<%- include('../partials/head') %>
+<main class="app-shell">
+  <%- include('../partials/sidebar') %>
+  <section class="feed-column">
+    <div class="page-title"><h1>Search</h1><p>Find people by name or username.</p></div>
+    <form class="search-large card" action="/search" method="GET">
+      <label class="sr-only" for="search-q">Search users</label>
+      <input id="search-q" type="search" name="q" value="<%= q %>" placeholder="Try maya or designer">
+      <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+    </form>
+    <div class="user-grid">
+      <% if (q && users.length) { %>
+        <% users.forEach(user => { %><%- include('../partials/user-card', { user, compact: false }) %><% }) %>
+      <% } else if (q) { %>
+        <section class="empty-state card"><i class="fa-regular fa-face-smile"></i><h2>No users found</h2><p>Try a different name or username.</p></section>
+      <% } %>
+    </div>
+  </section>
+  <%- include('../partials/rightbar', { suggestedUsers: [] }) %>
+</main>
+<%- include('../partials/footer') %>
